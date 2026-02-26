@@ -1,0 +1,2341 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Справочник ЦК (ЕДВ)</title>
+    <style>
+:root{
+  /* Colors */
+  --c-deep:#0231A3;
+  --c-mid:#0354B2;
+  --c-primary:#0373C8;
+  --c-accent:#0D9FE6;
+
+  --c-bg:#F4F7FA;
+  --c-surface:#FFFFFF;
+  --c-surface-2:rgba(255,255,255,.72);
+
+  --c-text:#0B1220;
+  --c-muted:rgba(11,18,32,.65);
+
+  --c-border:rgba(2,49,163,.12);
+  --c-border-strong:rgba(2,49,163,.18);
+  --c-ring:rgba(3,115,200,.22);
+
+  /* Typography */
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Ubuntu,Cantarell,Arial,sans-serif;
+  --fs-13:13px;
+  --fs-14:14px;
+  --fs-16:16px;
+  --fs-18:18px;
+  --fs-22:22px;
+  --lh:1.45;
+
+  /* Spacing */
+  --sp-6:6px;
+  --sp-8:8px;
+  --sp-10:10px;
+  --sp-12:12px;
+  --sp-16:16px;
+  --sp-20:20px;
+  --sp-24:24px;
+  --sp-32:32px;
+
+  /* Radius */
+  --r-10:10px;
+  --r-12:12px;
+  --r-14:14px;
+  --r-999:999px;
+
+  /* Shadows (soft) */
+  --sh-1:0 1px 2px rgba(11,18,32,.06),0 6px 18px rgba(11,18,32,.05);
+  --sh-2:0 2px 4px rgba(11,18,32,.07),0 10px 26px rgba(11,18,32,.07);
+
+  /* Motion */
+  --t-fast:150ms;
+  --t:200ms;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:var(--font);
+  background:linear-gradient(180deg, rgba(2,49,163,.06) 0%, var(--c-bg) 38%, var(--c-bg) 100%);
+  position:relative;
+  color:var(--c-text);
+  line-height:var(--lh);
+  font-size:var(--fs-14);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* Decorative background (subtle, corporate) */
+.bg-decor{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  overflow:hidden;
+}
+.bg-decor::before{
+  content:"";
+  position:absolute;
+  inset:-160px;
+  background:
+    radial-gradient(520px 520px at 12% 18%, rgba(13,159,230,.18), transparent 60%),
+    radial-gradient(560px 560px at 88% 22%, rgba(2,49,163,.14), transparent 62%),
+    radial-gradient(720px 720px at 70% 82%, rgba(3,115,200,.10), transparent 65%),
+    radial-gradient(520px 520px at 18% 86%, rgba(13,159,230,.10), transparent 60%);
+  filter: blur(0px);
+  opacity:.95;
+}
+.bg-decor::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(1200px 700px at 70% 20%, rgba(3,115,200,.05), transparent 58%),
+    linear-gradient(120deg, rgba(2,49,163,.06) 0%, rgba(2,49,163,0) 45%),
+    url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='1200'%20height='800'%20viewBox='0%200%201200%20800'%3E%0A%20%20%3Crect%20width='1200'%20height='800'%20fill='none'/%3E%0A%20%20%3Cg%20fill='#0354B2'%20opacity='0.06'%3E%0A%20%20%20%20%3Crect%20x='80'%20y='620'%20width='18'%20height='18'%20rx='4'/%3E%0A%20%20%20%20%3Crect%20x='150'%20y='680'%20width='12'%20height='12'%20rx='3'/%3E%0A%20%20%20%20%3Crect%20x='260'%20y='640'%20width='10'%20height='10'%20rx='3'/%3E%0A%20%20%20%20%3Crect%20x='420'%20y='710'%20width='14'%20height='14'%20rx='4'/%3E%0A%20%20%20%20%3Crect%20x='560'%20y='650'%20width='12'%20height='12'%20rx='3'/%3E%0A%20%20%20%20%3Crect%20x='820'%20y='680'%20width='16'%20height='16'%20rx='4'/%3E%0A%20%20%20%20%3Crect%20x='980'%20y='720'%20width='12'%20height='12'%20rx='3'/%3E%0A%20%20%20%20%3Crect%20x='1060'%20y='640'%20width='10'%20height='10'%20rx='3'/%3E%0A%20%20%3C/g%3E%0A%20%20%3Cg%20fill='#0D9FE6'%20opacity='0.05'%3E%0A%20%20%20%20%3Crect%20x='1040'%20y='120'%20width='14'%20height='14'%20rx='4'/%3E%0A%20%20%20%20%3Crect%20x='1086'%20y='160'%20width='10'%20height='10'%20rx='3'/%3E%0A%20%20%20%20%3Crect%20x='1010'%20y='210'%20width='12'%20height='12'%20rx='3'/%3E%0A%20%20%20%20%3Crect%20x='1120'%20y='260'%20width='16'%20height='16'%20rx='4'/%3E%0A%20%20%3C/g%3E%0A%20%20%3Cpolygon%20points='860,-80%201200,-80%201200,880%20980,880'%20fill='#0231A3'%20opacity='0.03'/%3E%0A%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-size: auto, auto, cover;
+  background-position:center, center, center;
+  opacity:.55;
+}
+
+/* Ensure content stays above decor */
+.header, .container{ position:relative; z-index:1; }
+
+/* Header logos layout */
+.header-top{ margin-bottom: var(--sp-16); }
+
+.brandbar{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap: var(--sp-10);
+}
+
+.brand{ display:flex; align-items:center; }
+
+.brand-slot{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding: 0;
+  border-radius: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.brand-logo{
+  display:block;
+  max-height: 44px;
+  max-width: 220px;
+  height: auto;
+  width: auto;
+  object-fit: contain;
+}
+
+.brand-title{ text-align:center; }
+
+.brand-title h1{ margin:0; text-align:center; }
+
+
+@media (max-width: 640px){
+  .brand-logo{ max-height: 40px; }
+  .tabs{ justify-content:center; }
+}
+
+@media (max-width: 420px){
+  .brand-logo{ max-height: 36px; }
+}
+
+
+.header{
+  position:relative;
+  overflow:hidden;
+  color:var(--c-surface);
+  padding: 22px var(--sp-16) 18px;
+  background: linear-gradient(180deg, #14B1F0 0%, #0A78D2 38%, #0337A5 100%);
+}
+
+.header::before{
+  content:"";
+  position:absolute;
+  top:-45%;
+  right:-22%;
+  width: 62%;
+  height: 190%;
+  transform: skewX(-12deg);
+  background: linear-gradient(180deg, rgba(255,255,255,.14) 0%, rgba(255,255,255,.06) 55%, rgba(255,255,255,0) 100%);
+  opacity:.85;
+  z-index:0;
+  pointer-events:none;
+}
+
+.header::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='1200'%20height='320'%20viewBox='0%200%201200%20320'%3E%0A%20%20%3Crect%20width='1200'%20height='320'%20fill='none'/%3E%0A%20%20%3Cpolygon%20points='780,-40%201200,-40%201200,360%20930,360'%20fill='#ffffff'%20opacity='0.10'/%3E%0A%20%20%3Cpolygon%20points='860,-40%201200,-40%201200,360%201010,360'%20fill='#0231A3'%20opacity='0.10'/%3E%0A%20%20%3Cpolygon%20points='910,-40%20940,-40%201140,360%201110,360'%20fill='#ffffff'%20opacity='0.10'/%3E%0A%20%20%3Cg%20fill='#ffffff'%20opacity='0.14'%3E%0A%20%20%20%20%3Crect%20x='52'%20y='210'%20width='16'%20height='16'%20rx='3'/%3E%0A%20%20%20%20%3Crect%20x='94'%20y='246'%20width='10'%20height='10'%20rx='2'/%3E%0A%20%20%20%20%3Crect%20x='180'%20y='268'%20width='14'%20height='14'%20rx='3'/%3E%0A%20%20%20%20%3Crect%20x='260'%20y='230'%20width='10'%20height='10'%20rx='2'/%3E%0A%20%20%20%20%3Crect%20x='330'%20y='270'%20width='18'%20height='18'%20rx='3'/%3E%0A%20%20%20%20%3Crect%20x='420'%20y='250'%20width='12'%20height='12'%20rx='2'/%3E%0A%20%20%3C/g%3E%0A%20%20%3Cg%20fill='#0D9FE6'%20opacity='0.10'%3E%0A%20%20%20%20%3Crect%20x='1040'%20y='70'%20width='14'%20height='14'%20rx='3'/%3E%0A%20%20%20%20%3Crect%20x='1088'%20y='98'%20width='10'%20height='10'%20rx='2'/%3E%0A%20%20%20%20%3Crect%20x='1006'%20y='130'%20width='12'%20height='12'%20rx='2'/%3E%0A%20%20%20%20%3Crect%20x='1126'%20y='142'%20width='16'%20height='16'%20rx='3'/%3E%0A%20%20%20%20%3Crect%20x='1062'%20y='168'%20width='10'%20height='10'%20rx='2'/%3E%0A%20%20%3C/g%3E%0A%3C/svg%3E");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  opacity: .60;
+  z-index:0;
+  pointer-events:none;
+}
+
+
+.header-content{
+  position:relative;
+  z-index:1;
+  max-width:1040px;
+  margin:0 auto;
+}
+
+.header h1{
+  text-align:left;
+  font-size: calc(var(--fs-22) + 2px);
+  font-weight:650;
+  letter-spacing:-.25px;
+  margin-bottom:0;
+}
+.header .subtitle{
+  margin-top: 4px;
+  color: rgba(255,255,255,.85);
+  font-size: var(--fs-13);
+}
+
+.tabs{
+  display:flex;
+  justify-content:center;
+  width:fit-content;
+  margin: var(--sp-16) auto 0;
+  padding:var(--sp-6);
+  gap:var(--sp-6);
+  border-radius:var(--r-999);
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.18);
+  backdrop-filter: blur(8px);
+}
+
+.tab-button{
+  appearance:none;
+  border:0;
+  cursor:pointer;
+  padding:10px 16px;
+  border-radius:var(--r-999);
+  background:transparent;
+  color:rgba(255,255,255,.78);
+  font-size:var(--fs-14);
+  font-weight:500;
+  transition:transform var(--t-fast) var(--ease), background var(--t-fast) var(--ease), color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+  user-select:none;
+}
+
+.tab-button:hover{color:var(--c-surface)}
+.tab-button:active{transform:translateY(1px)}
+
+.tab-button.active{
+  color:var(--c-deep);
+  background:var(--c-surface);
+  box-shadow:var(--sh-1);
+}
+
+.container{
+  max-width:1040px;
+  margin:0 auto;
+  padding:var(--sp-24) var(--sp-16);
+}
+
+.tab-content{display:none}
+.tab-content.active{
+  display:block;
+  animation:fadeIn var(--t) var(--ease);
+}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.search-box{
+  background:var(--c-surface);
+  border:1px solid var(--c-border);
+  border-radius:var(--r-14);
+  box-shadow:var(--sh-1);
+  padding:var(--sp-20);
+  margin-bottom:var(--sp-20);
+}
+
+.search-box label{
+  display:block;
+  margin-bottom:var(--sp-8);
+  font-weight:500;
+  font-size:var(--fs-13);
+  color:var(--c-muted);
+}
+
+.search-input,.select-input{
+  width:100%;
+  background:var(--c-surface);
+  color:var(--c-text);
+  border:1px solid var(--c-border-strong);
+  border-radius:var(--r-12);
+  padding:12px 14px;
+  font-size:var(--fs-14);
+  transition:border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+}
+
+.search-input::placeholder{color:rgba(11,18,32,.45)}
+
+.search-input:focus,.select-input:focus{
+  outline:none;
+  border-color:rgba(3,115,200,.35);
+  box-shadow:0 0 0 4px var(--c-ring);
+}
+
+.button-group{
+  display:flex;
+  gap:var(--sp-10);
+  margin-top:var(--sp-12);
+  flex-wrap:wrap;
+}
+
+.btn-reset{
+  padding:10px 14px;
+  border-radius:var(--r-12);
+  border:1px solid var(--c-border-strong);
+  background:rgba(255,255,255,.85);
+  color:var(--c-text);
+  font-size:var(--fs-14);
+  font-weight:500;
+  cursor:pointer;
+  transition:background var(--t-fast) var(--ease), transform var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+}
+
+.btn-reset:hover{
+  background:var(--c-surface);
+  box-shadow:var(--sh-1);
+}
+
+.btn-reset:active{transform:translateY(1px)}
+
+.accordion-item{
+  background:var(--c-surface);
+  border:1px solid var(--c-border);
+  border-radius:var(--r-14);
+  box-shadow:var(--sh-1);
+  overflow:hidden;
+  transition:box-shadow var(--t) var(--ease), transform var(--t) var(--ease);
+  margin-bottom:var(--sp-10);
+}
+
+.accordion-item:hover{box-shadow:var(--sh-2); transform:translateY(-1px)}
+
+.accordion-header{
+  padding:14px 16px;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:var(--sp-12);
+  user-select:none;
+  transition:background var(--t-fast) var(--ease);
+}
+
+.accordion-header:hover{background:rgba(3,115,200,.03)}
+
+.accordion-header-left{
+  display:flex;
+  align-items:center;
+  gap:var(--sp-10);
+  min-width:0;
+}
+
+.accordion-header-left > span:first-child{
+  font-weight:600;
+  font-size:var(--fs-14);
+  letter-spacing:-.1px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.accordion-badge{
+  margin-left:var(--sp-8);
+  font-size:var(--fs-13);
+  font-weight:600;
+  color:var(--c-accent);
+  background:rgba(13,159,230,.12);
+  border:1px solid rgba(13,159,230,.22);
+  padding:6px 10px;
+  border-radius:var(--r-999);
+  flex-shrink:0;
+}
+
+.accordion-icon{
+  width:22px;height:22px;
+  display:flex;align-items:center;justify-content:center;
+  color:rgba(255,255,255,.0); /* placeholder */
+}
+
+.accordion-icon{ color: var(--c-primary); }
+.accordion-icon svg{ display:block; }
+
+.accordion-item.open .accordion-icon{ transform:rotate(180deg); transition:transform var(--t) var(--ease) }
+
+.accordion-content{
+  max-height:0;
+  overflow:hidden;
+  transition:max-height 320ms var(--ease);
+}
+
+.accordion-item.open .accordion-content{max-height:3200px}
+
+.accordion-body{padding:0 16px 14px 16px}
+
+.function-list{list-style:none}
+
+.function-item{
+  padding:12px 0;
+  border-top:1px solid var(--c-border);
+}
+
+.function-item:first-child{border-top:none}
+
+.func-grid-header{
+  display:flex;
+  justify-content:space-between;
+  gap:16px;
+  padding:10px 0 8px;
+  border-bottom:1px solid var(--c-border);
+  color:var(--c-muted);
+  font-size:var(--fs-12);
+  text-transform:uppercase;
+  letter-spacing:.08em;
+}
+
+.function-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:16px;
+}
+
+.function-col{flex:1 1 auto;min-width:0}
+
+.ck-col{
+  flex:0 0 44%;
+  min-width:260px;
+  display:flex;
+  justify-content:flex-end;
+}
+
+.ck-chips{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  justify-content:flex-end;
+}
+
+.ck-chip{
+  display:inline-flex;
+  align-items:center;
+  padding:6px 10px;
+  border-radius:999px;
+  border:1px solid rgba(3,115,200,.18);
+  background:rgba(3,115,200,.06);
+  color:var(--c-deep);
+  font-size:var(--fs-12);
+  font-weight:600;
+  line-height:1.2;
+}
+
+@media (max-width: 768px){
+  .func-grid-header{display:none}
+  .function-row{flex-direction:column}
+  .ck-col{flex-basis:auto;min-width:0;justify-content:flex-start}
+  .ck-chips{justify-content:flex-start}
+  .function-name{margin-bottom:6px}
+}
+
+
+.function-name{
+  font-weight:600;
+  font-size:var(--fs-14);
+  letter-spacing:-.1px;
+  margin-bottom:0px;
+}
+
+.ck-info{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  font-size:var(--fs-13);
+  color:var(--c-muted);
+}
+
+.ck-info strong{
+  color:var(--c-text);
+  font-weight:600;
+}
+
+.result-card{
+  background:var(--c-surface);
+  border:1px solid var(--c-border);
+  border-radius:var(--r-14);
+  box-shadow:var(--sh-1);
+  padding:var(--sp-20);
+  margin-bottom:var(--sp-16);
+}
+
+.result-title{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:var(--sp-10);
+  font-weight:600;
+  letter-spacing:-.1px;
+  font-size:var(--fs-14);
+  padding-bottom:var(--sp-12);
+  border-bottom:1px solid var(--c-border);
+  margin-bottom:var(--sp-12);
+}
+
+
+.result-subtitle{font-size:var(--fs-13); color:var(--c-muted); font-weight:500}
+
+.ck-list{list-style:none}
+
+.ck-list li{
+  padding:12px 14px;
+  border-radius:var(--r-12);
+  border:1px solid var(--c-border);
+  background:rgba(3,115,200,.04);
+  margin-bottom:var(--sp-8);
+  font-weight:500;
+}
+
+.ck-list li:last-child{margin-bottom:0}
+
+.region-item{
+  padding:12px 0;
+  border-top:1px solid var(--c-border);
+  font-size:var(--fs-14);
+}
+
+.region-item:first-child{border-top:none}
+
+.empty-state{
+  text-align:center;
+  padding:48px 16px;
+  color:var(--c-muted);
+}
+
+.empty-state-icon{
+  width:44px;height:44px;
+  margin:0 auto 10px auto;
+  border-radius:var(--r-999);
+  border:1px solid var(--c-border);
+  background:rgba(255,255,255,.7);
+  display:flex;align-items:center;justify-content:center;
+  color:rgba(2,49,163,.45);
+  font-size:18px;
+}
+
+.empty-state-text{font-size:var(--fs-14); font-weight:500}
+
+@media (max-width: 768px){
+  .header{padding:var(--sp-20) var(--sp-16)}
+  .header h1{font-size:var(--fs-18)}
+  .container{padding:var(--sp-20) var(--sp-16)}
+  .search-box,.result-card{padding:var(--sp-16)}
+  .tab-button{padding:10px 14px}
+}
+
+@media (max-width: 480px){
+  .tabs{width:100%}
+  .tab-button{flex:1}
+  .accordion-header-left{gap:var(--sp-8)}
+  .accordion-badge{padding:6px 10px}
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{transition:none !important; animation:none !important}
+}
+    </style>
+</head>
+<body>
+<div class="bg-decor" aria-hidden="true"></div>
+<script>
+    // ========================================
+    // ДАННЫЕ (замените на реальные)
+    // ========================================
+    const DATA = {
+        regions: [
+
+            // ДФО
+
+            {
+                name: "РЕСПУБЛИКА БУРЯТИЯ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК Челябинская область "] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Кемеровская область"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Алтайский край"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Свердловская область"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Приморский край"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Омская область"] },
+                    { name: "Работа с конкурсной массой", ck: ["ЦК Иркутская область"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Новосибирская область "] },
+                ]
+            },
+            {
+                name: "РЕСПУБЛИКА САХА (ЯКУТИЯ)",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК Челябинская область "] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Кемеровская область"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Алтайский край"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Свердловская область"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Приморский край"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Омская область"] },
+                    { name: "Работа с конкурсной массой", ck: ["Республика Бурятия"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Новосибирская область "] },
+                ]
+            },
+            {
+                name: "ПРИМОРСКИЙ КРАЙ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК Челябинская область "] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Кемеровская область"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Алтайский край"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Свердловская область"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Приморский край"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Омская область"] },
+                    { name: "Работа с конкурсной массой", ck: ["Республика Бурятия"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Новосибирская область "] },
+                ]
+            },
+            {
+                name: "ХАБАРОВСКИЙ КРАЙ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК Челябинская область "] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Кемеровская область"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Алтайский край"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Свердловская область"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Приморский край"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Омская область"] },
+                    { name: "Работа с конкурсной массой", ck: ["Республика Бурятия"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Новосибирская область "] },
+                ]
+            },
+            {
+                name: "АМУРСКАЯ ОБЛАСТЬ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК Челябинская область "] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Кемеровская область"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Алтайский край"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Свердловская область"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Приморский край"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Омская область"] },
+                    { name: "Работа с конкурсной массой", ck: ["Республика Бурятия"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Новосибирская область "] },
+                ]
+            },
+            {
+                name: "КАМЧАТСКИЙ КРАЙ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК Челябинская область "] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Кемеровская область"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Алтайский край"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Свердловская область"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Приморский край"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Омская область"] },
+                    { name: "Работа с конкурсной массой", ck: ["Республика Бурятия"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Новосибирская область "] },
+                ]
+            },
+            {
+                name: "МАГАДАНСКАЯ ОБЛАСТЬ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК Челябинская область "] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Кемеровская область"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Алтайский край"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Свердловская область"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Приморский край"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Омская область"] },
+                    { name: "Работа с конкурсной массой", ck: ["Республика Бурятия"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Новосибирская область "] },
+                ]
+            },
+            {
+                name: "ЗАБАЙКАЛЬСКИЙ КРАЙ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК Челябинская область "] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Кемеровская область"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Алтайский край"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Свердловская область"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Приморский край"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Омская область"] },
+                    { name: "Работа с конкурсной массой", ck: ["Республика Бурятия"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Новосибирская область "] },
+                ]
+            },
+            {
+                name: "ЕВРЕЙСКАЯ АВТОНОМНАЯ ОБЛАСТЬ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК Челябинская область "] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Кемеровская область"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Алтайский край"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Свердловская область"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Приморский край"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Омская область"] },
+                    { name: "Работа с конкурсной массой", ck: ["Республика Бурятия"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Новосибирская область "] },
+                ]
+            },
+            {
+                name: "ЧУКОТСКИЙ АО",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК Челябинская область "] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Кемеровская область"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Алтайский край"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Свердловская область"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Приморский край"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Омская область"] },
+                    { name: "Работа с конкурсной массой", ck: ["Республика Бурятия"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Новосибирская область "] },
+                ]
+            },
+
+            // ПФО
+
+            {
+                name: "РЕСПУБЛИКА БАШКОРТОСТАН",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК Самарская область "] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Волгоградская область"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Оренбургская область"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Приморский край"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Нижний Новгород"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Омская область"] },
+                    { name: "Работа с конкурсной массой", ck: ["ЦК Тюменская область"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Новосибирская область "] },
+                ]
+            },
+            {
+                name: "РЕСПУБЛИКА МАРИЙ ЭЛ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК Самарская область "] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Волгоградская область"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Оренбургская область"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Нижний Новгород"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Томская область"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Омская область"] },
+                    { name: "Работа с конкурсной массой", ck: ["ЦК Тюменская область"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Новосибирская область "] },
+                ]
+            },
+            {
+                name: "РЕСПУБЛИКА МОРДОВИЯ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК Самарская область "] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Волгоградская область"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Оренбургская область"] },
+                    { name: "Работа с конкурсной массой", ck: ["ЦК Республика Бурятия"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Нижний Новгород"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Томская область"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Омская область"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Новосибирская область "] },
+                ]
+            },
+            {
+                name: "РЕСПУБЛИКА ТАТАРСТАН",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК Самарская область "] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Волгоградская область"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Оренбургская область"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Нижний Новгород"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Томская область"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Омская область"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Новосибирская область "] },
+                    { name: "Работа с конкурсной массой", ck: ["ЦК Пермский край"] },
+                ]
+            },
+            {
+                name: "УДМУРТСКАЯ РЕСПУБЛИКА ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК Самарская область "] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Волгоградская область"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Оренбургская область"] },
+                    { name: "Работа с конкурсной массой", ck: ["ЦК Республика Бурятия"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Нижний Новгород"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Томская область"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Омская область"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Новосибирская область "] },
+                ]
+            },
+            {
+                name: "ЧУВАШСКАЯ РЕСПУБЛИКА",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК Самарская область "] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Оренбургская область"] },
+                    { name: "Работа с конкурсной массой", ck: ["ЦК Республика Бурятия"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Нижний Новгород"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Томская область"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Омская область"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Новосибирская область "] },
+                ]
+            },
+            {
+                name: "КИРОВСКАЯ ОБЛАСТЬ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК Самарская область "] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Волгоградская область"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Оренбургская область"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Нижний Новгород"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Томская область"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Омская область"] },
+                    { name: "Работа с конкурсной массой", ck: ["ЦК Тверская область"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Новосибирская область "] },
+                ]
+            },
+            {
+                name: "НИЖЕГОРОДСКАЯ ОБЛАСТЬ ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК Самарская область "] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Волгоградская область"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Оренбургская область"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Нижний Новгород"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Томская область"] },
+                    { name: "Работа с конкурсной массой", ck: ["ЦК Тюменская область"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Омская область"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Новосибирская область "] },
+                ]
+            },
+            {
+                name: "ОРЕНБУРГСКАЯ ОБЛАСТЬ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК Самарская область "] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Волгоградская область"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Оренбургская область"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Приморский край"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Нижний Новгород"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Омская область"] },
+                    { name: "Работа с конкурсной массой", ck: ["ЦК Тюменская область"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Новосибирская область "] },
+                ]
+            },
+            {
+                name: "ПЕНЗЕНСКАЯ ОБЛАСТЬ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК Самарская область "] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Волгоградская область"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Оренбургская область"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Нижний Новгород"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Томская область"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Омская область"] },
+                    { name: "Работа с конкурсной массой", ck: ["ЦК Тюменская область"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Новосибирская область "] },
+                ]
+            },
+            {
+                name: "ПЕРМСКИЙ КРАЙ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК Самарская область "] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Волгоградская область"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Оренбургская область"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Приморский край"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Омская область"] },
+                    { name: "Работа с конкурсной массой", ck: ["ЦК Иркутская область"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Новосибирская область "] },
+                ]
+            },
+            {
+                name: "САМАРСКАЯ ОБЛАСТЬ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК Самарская область "] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Волгоградская область"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Оренбургская область"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Нижний Новгород"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Томская область"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Омская область"] },
+                    { name: "Работа с конкурсной массой", ck: ["ЦК Тюменская область"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Новосибирская область "] },
+                ]
+            },
+            {
+                name: "САРАТОВСКАЯ ОБЛАСТЬ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК Самарская область "] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Волгоградская область"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Оренбургская область"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Нижний Новгород"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Томская область"] },
+                    { name: "Работа с конкурсной массой", ck: ["ЦК Иркутская область"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Омская область"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Новосибирская область "] },
+                ]
+            },
+            {
+                name: "УЛЬЯНОВСКАЯ ОБЛАСТЬ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК Самарская область "] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Волгоградская область"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Оренбургская область"] },
+                    { name: "Работа с конкурсной массой", ck: ["ЦК Республика Бурятия"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Нижний Новгород"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Томская область"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Омская область"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Новосибирская область "] },
+                ]
+            },
+
+            // СЗФО
+
+            {
+                name: "РЕСПУБЛИКА КАРЕЛИЯ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК Республика Коми"] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Волгоградская область"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Архангельская область и НАО"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Санкт-Петербург"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Республика Коми"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Республика Башкортостан"] },
+                    { name: "Работа с конкурсной массой", ck: ["ЦК Тверская область"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Москва"] },
+
+                ]
+            },
+            {
+                name: "РЕСПУБЛИКА КОМИ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК Республика Коми"] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Волгоградская область"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Архангельская область и НАО"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Санкт-Петербург"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Республика Коми"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Республика Башкортостан"] },
+                    { name: "Работа с конкурсной массой", ck: ["ЦК Тверская область"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Москва"] },
+
+                ]
+            },
+            {
+                name: "АРХАНГЕЛЬСКАЯ ОБЛАСТЬ И НЕНЕЦКИЙ АВТОНОМНЫЙ ОКРУГ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК Республика Коми"] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Волгоградская область"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Архангельская область и НАО"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Санкт-Петербург"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Республика Коми"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Республика Башкортостан"] },
+                    { name: "Работа с конкурсной массой", ck: ["ЦК Тверская область"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Москва"] },
+
+                ]
+            },
+            {
+                name: "ВОЛОГОДСКАЯ ОБЛАСТЬ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК Республика Коми"] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Волгоградская область"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Архангельская область и НАО"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Санкт-Петербург"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Республика Коми"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Республика Башкортостан"] },
+                    { name: "Работа с конкурсной массой", ck: ["ЦК Тверская область"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Москва"] },
+
+                ]
+            },
+            {
+                name: "КАЛИНИНГРАДСКАЯ ОБЛАСТЬ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК Республика Коми"] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Волгоградская область"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Архангельская область и НАО"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Санкт-Петербург"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Республика Коми"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Республика Башкортостан"] },
+                    { name: "Работа с конкурсной массой", ck: ["ЦК Тверская область"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Москва"] },
+
+                ]
+            },
+            {
+                name: "ЛЕНИНГРАДСКАЯ ОБЛАСТЬ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК Республика Коми"] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Волгоградская область"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Архангельская область и НАО"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Санкт-Петербург"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Республика Коми"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Республика Башкортостан"] },
+
+                ]
+            },
+            {
+                name: "МУРМАНСКАЯ ОБЛАСТЬ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК Республика Коми"] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Волгоградская область"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Архангельская область и НАО"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Санкт-Петербург"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Республика Коми"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Республика Башкортостан"] },
+                    { name: "Работа с конкурсной массой", ck: ["ЦК Тверская область"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Москва"] },
+
+                ]
+            },
+            {
+                name: "НОВГОРОДСКАЯ ОБЛАСТЬ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК Республика Коми"] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Волгоградская область"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Архангельская область и НАО"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Санкт-Петербург"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Республика Коми"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Республика Башкортостан"] },
+                    { name: "Работа с конкурсной массой", ck: ["ЦК Тверская область"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Москва"] },
+
+                ]
+            },
+            {
+                name: "ПСКОВСКАЯ ОБЛАСТЬ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК Республика Коми"] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Волгоградская область"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Архангельская область и НАО"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Санкт-Петербург"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Республика Коми"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Республика Башкортостан"] },
+                    { name: "Работа с конкурсной массой", ck: ["ЦК Тверская область"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Москва"] },
+
+                ]
+            },
+            {
+                name: "САНКТ-ПЕТЕРБУРГ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК Республика Коми"] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Волгоградская область"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Архангельская область и НАО"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Санкт-Петербург"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Республика Коми"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Республика Башкортостан"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Москва"] },
+
+                ]
+            },
+
+            //СКФО
+
+            {
+                name: "РЕСПУБЛИКА ДАГЕСТАН",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК Самарская область "] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Кемеровская область"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Оренбургская область"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Санкт-Петербург"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Ставропольский край"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Саратовская область"] },
+                    { name: "Работа с конкурсной массой", ck: ["Республика Бурятия"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Ленинградская область "] },
+                ]
+            },
+            {
+                name: "РЕСПУБЛИКА ИНГУШЕТИЯ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК Самарская область "] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Кемеровская область"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Оренбургская область"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Санкт-Петербург"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Ставропольский край"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Саратовская область"] },
+                    { name: "Работа с конкурсной массой", ck: ["Республика Бурятия"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Ленинградская область "] },
+                ]
+            },
+            {
+                name: "КАБАРДИНО-БАЛКАРСКАЯ РЕСПУБЛИКА",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК Самарская область "] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Кемеровская область"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Оренбургская область"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Санкт-Петербург"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Ставропольский край"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Саратовская область"] },
+                    { name: "Работа с конкурсной массой", ck: ["Республика Бурятия"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Ленинградская область "] },
+                ]
+            },
+            {
+                name: "КАРАЧАЕВО-ЧЕРКЕССКАЯ РЕСПУБЛИКА",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК Самарская область "] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Кемеровская область"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Оренбургская область"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Санкт-Петербург"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Ставропольский край"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Саратовская область"] },
+                    { name: "Работа с конкурсной массой", ck: ["Республика Бурятия"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Ленинградская область "] },
+                ]
+            },
+            {
+                name: "РЕСПУБЛИКА СЕВЕРНАЯ ОСЕТИЯ -АЛАНИЯ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК Самарская область "] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Кемеровская область"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Оренбургская область"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Санкт-Петербург"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Ставропольский край"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Саратовская область"] },
+                    { name: "Работа с конкурсной массой", ck: ["Республика Бурятия"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Ленинградская область "] },
+                ]
+            },
+            {
+                name: "ЧЕЧЕНСКАЯ РЕСПУБЛИКА",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК Самарская область "] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Кемеровская область"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Оренбургская область"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Санкт-Петербург"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Ставропольский край"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Саратовская область"] },
+                    { name: "Работа с конкурсной массой", ck: ["Республика Бурятия"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Ленинградская область "] },
+                ]
+            },
+            {
+                name: "СТАВРОПОЛЬСКИЙ КРАЙ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК Самарская область "] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Кемеровская область"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Оренбургская область"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Санкт-Петербург"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Ставропольский край"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Саратовская область"] },
+                    { name: "Работа с конкурсной массой", ck: ["Республика Бурятия"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Ленинградская область "] },
+                ]
+            },
+
+            //СФО
+
+            {
+                name: "РЕСПУБЛИКА АЛТАЙ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК Челябинская область "] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Кемеровская область"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Алтайский край"] },
+                    { name: "Работа с конкурсной массой", ck: ["ЦК Республика Бурятия"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Пермский край"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Приморский край"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Омская область"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Москва"] },
+
+                ]
+            },
+            {
+                name: "РЕСПУБЛИКА ТЫВА",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК Челябинская область "] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Кемеровская область"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Алтайский край"] },
+                    { name: "Работа с конкурсной массой", ck: ["ЦК Республика Бурятия"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Пермский край"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Приморский край"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Омская область"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Москва"] },
+
+                ]
+            },
+            {
+                name: "РЕСПУБЛИКА ХАКАСИЯ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК Челябинская область "] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Кемеровская область"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Алтайский край"] },
+                    { name: "Работа с конкурсной массой", ck: ["ЦК Республика Бурятия"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Пермский край"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Приморский край"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Омская область"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Москва"] },
+
+                ]
+            },
+            {
+                name: "АЛТАЙСКИЙ КРАЙ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК Челябинская область "] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Кемеровская область"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Алтайский край"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Пермский край"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Приморский край"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Омская область"] },
+                    { name: "Работа с конкурсной массой", ck: ["ЦК Иркутская область"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Москва"] },
+
+                ]
+            },
+            {
+                name: "КРАСНОЯРСКИЙ КРАЙ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК Челябинская область "] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Кемеровская область"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Алтайский край"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Пермский край"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Приморский край"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Омская область"] },
+                    { name: "Работа с конкурсной массой", ck: ["ЦК Иркутская область"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Москва"] },
+
+                ]
+            },
+            {
+                name: "ИРКУТСКАЯ ОБЛАСТЬ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК Челябинская область "] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Кемеровская область"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Алтайский край"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Пермский край"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Приморский край"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Омская область"] },
+                    { name: "Работа с конкурсной массой", ck: ["ЦК Тверская область"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Москва"] },
+
+                ]
+            },
+            {
+                name: "КЕМЕРОВСКАЯ ОБЛАСТЬ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК Челябинская область "] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Кемеровская область"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Алтайский край"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Пермский край"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Приморский край"] },
+                    { name: "Работа с конкурсной массой", ck: ["ЦК Иркутская область"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Омская область"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Москва"] },
+
+                ]
+            },
+            {
+                name: "НОВОСИБИРСКАЯ ОБЛАСТЬ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК Челябинская область "] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Кемеровская область"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Алтайский край"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Пермский край"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Приморский край"] },
+                    { name: "Работа с конкурсной массой", ck: ["ЦК Иркутская область"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Омская область"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Ленинградская область"] },
+
+                ]
+            },
+            {
+                name: "ОМСКАЯ ОБЛАСТЬ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК Челябинская область "] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Кемеровская область"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Алтайский край"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Пермский край"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Приморский край"] },
+                    { name: "Работа с конкурсной массой", ck: ["ЦК Иркутская область"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Москва"] },
+
+                ]
+            },
+            {
+                name: "ТОМСКАЯ ОБЛАСТЬ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК Челябинская область "] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Кемеровская область"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Алтайский край"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Томская область"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Пермский край"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Омская область"] },
+                    { name: "Работа с конкурсной массой", ck: ["ЦК Иркутская область"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Москва"] },
+
+                ]
+            },
+
+            // УФО
+
+            {
+                name: "КУРГАНСКАЯ ОБЛАСТЬ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК Челябинская область "] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Кемеровская область"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Алтайский край"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Свердловская область"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Приморский край"] },
+                    { name: "Работа с конкурсной массой", ck: ["ЦК Иркутская область"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Республика Башкортостан"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Новосибирская область "] },
+                ]
+            },
+            {
+                name: "СВЕРДЛОВСКАЯ ОБЛАСТЬ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК Челябинская область "] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Кемеровская область"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Алтайский край"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Свердловская область"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Приморский край"] },
+                    { name: "Работа с конкурсной массой", ck: ["ЦК Тюменская область"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Республика Башкортостан"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Новосибирская область "] },
+                ]
+            },
+            {
+                name: "ТЮМЕНСКАЯ ОБЛАСТЬ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК Челябинская область "] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Кемеровская область"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Алтайский край"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Свердловская область"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Приморский край"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Республика Башкортостан"] },
+                    { name: "Работа с конкурсной массой", ck: ["ЦК Иркутская область"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Новосибирская область "] },
+                ]
+            },
+            {
+                name: "ЧЕЛЯБИНСКАЯ ОБЛАСТЬ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК Челябинская область "] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Кемеровская область"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Алтайский край"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Свердловская область"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Приморский край"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Республика Башкортостан"] },
+                    { name: "Работа с конкурсной массой", ck: ["ЦК Тюменская область"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Новосибирская область "] },
+                ]
+            },
+            {
+                name: "ХАНТЫ-МАНСИЙСКИЙ АВТОНОМНЫЙ ОКРУГ-ЮГРА",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК Челябинская область "] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Кемеровская область"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Алтайский край"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Свердловская область"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Приморский край"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Республика Башкортостан"] },
+                    { name: "Работа с конкурсной массой", ck: ["ЦК Тюменская область"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Новосибирская область "] },
+                ]
+            },
+            {
+                name: "ЯМАЛО-НЕНЕЦКИЙ АО",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК Челябинская область "] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Кемеровская область"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Алтайский край"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Свердловская область"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Приморский край"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Республика Башкортостан"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Новосибирская область "] },
+                ]
+            },
+
+            // ЦФО
+
+            {
+                name: "БЕЛГОРОДСКАЯ ОБЛАСТЬ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК МИУДОЛ № 1"] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Чувашская Республика"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Архангельская область и НАО"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Нижний Новгород"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Томская область"] },
+                    { name: "Работа с конкурсной массой", ck: ["ЦК Тюменская область"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Москва"] },
+                ]
+            },
+            {
+                name: "БРЯНСКАЯ ОБЛАСТЬ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК МИУДОЛ № 1"] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Чувашская Республика"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Архангельская область и НАО"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Брянская область "] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Томская область"] },
+                    { name: "Работа с конкурсной массой", ck: ["ЦК Тверская область"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Москва"] },
+                ]
+            },
+            {
+                name: "ВЛАДИМИРСКАЯ ОБЛАСТЬ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК МИУДОЛ № 1"] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Чувашская Республика"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Архангельская область и НАО"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Нижний Новгород"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Томская область"] },
+                    { name: "Работа с конкурсной массой", ck: ["ЦК Тверская область"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Москва"] },
+                ]
+            },
+            {
+                name: "ВОРОНЕЖСКАЯ ОБЛАСТЬ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК МИУДОЛ № 1"] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Чувашская Республика"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Архангельская область и НАО"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Пермский край"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Томская область"] },
+                    { name: "Работа с конкурсной массой", ck: ["ЦК Тверская область"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Москва"] },
+                ]
+            },
+            {
+                name: "ИВАНОВСКАЯ ОБЛАСТЬ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК МИУДОЛ № 1"] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Чувашская Республика"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Архангельская область и НАО"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Пермский край"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Томская область"] },
+                    { name: "Работа с конкурсной массой", ck: ["ЦК Тверская область"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Москва"] },
+                ]
+            },
+            {
+                name: "КАЛУЖСКАЯ ОБЛАСТЬ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК МИУДОЛ № 1"] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Чувашская Республика"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Архангельская область и НАО"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Пермский край"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Томская область"] },
+                    { name: "Работа с конкурсной массой", ck: ["ЦК Тверская область"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Москва"] },
+                ]
+            },
+            {
+                name: "КОСТРОМСКАЯ ОБЛАСТЬ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК МИУДОЛ № 1"] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Чувашская Республика"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Архангельская область и НАО"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Московская область"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Томская область"] },
+                    { name: "Работа с конкурсной массой", ck: ["ЦК Тверская область"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Москва"] },
+                ]
+            },
+            {
+                name: "КУРСКАЯ ОБЛАСТЬ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК МИУДОЛ № 1"] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Чувашская Республика"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Архангельская область и НАО"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Пермский край"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Томская область"] },
+                    { name: "Работа с конкурсной массой", ck: ["ЦК Тверская область"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Москва"] },
+                ]
+            },
+            {
+                name: "ЛИПЕЦКАЯ ОБЛАСТЬ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК МИУДОЛ № 1"] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Чувашская Республика"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Архангельская область и НАО"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Пермский край"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Томская область"] },
+                    { name: "Работа с конкурсной массой", ck: ["ЦК Тверская область"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Москва"] },
+                ]
+            },
+            {
+                name: "МОСКОВСКАЯ ОБЛАСТЬ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК МИУДОЛ № 1"] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Чувашская Республика"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Архангельская область и НАО"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Московская область"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Томская область"] },
+                    { name: "Работа с конкурсной массой", ck: ["ЦК Иркутская область"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Москва"] },
+                ]
+            },
+            {
+                name: "ОРЛОВСКАЯ ОБЛАСТЬ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК МИУДОЛ № 1"] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Чувашская Республика"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Архангельская область и НАО"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Московская область"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Томская область"] },
+                    { name: "Работа с конкурсной массой", ck: ["ЦК Тверская область"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Москва"] },
+                ]
+            },
+            {
+                name: "РЯЗАНСКАЯ ОБЛАСТЬ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК МИУДОЛ № 1"] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Чувашская Республика"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Архангельская область и НАО"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Тверская области"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Томская область"] },
+                    { name: "Работа с конкурсной массой", ck: ["ЦК Тюменская область"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Москва"] },
+                ]
+            },
+            {
+                name: "СМОЛЕНСКАЯ ОБЛАСТЬ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК МИУДОЛ № 1"] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Чувашская Республика"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Архангельская область и НАО"] },
+                    { name: "Работа с конкурсной массой", ck: ["ЦК Тверская область"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Томская область"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Москва"] },
+                ]
+            },
+            {
+                name: "ТАМБОВСКАЯ ОБЛАСТЬ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК МИУДОЛ № 1"] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Чувашская Республика"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Архангельская область и НАО"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Брянская область "] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Томская область"] },
+                    { name: "Работа с конкурсной массой", ck: ["ЦК Тверская область"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Москва"] },
+                ]
+            },
+            {
+                name: "ТВЕРСКАЯ ОБЛАСТЬ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК МИУДОЛ № 1"] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Чувашская Республика"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Архангельская область и НАО"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Томская область"] },
+                    { name: "Работа с конкурсной массой", ck: ["ЦК Тюменская область"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Москва"] },
+                ]
+            },
+            {
+                name: "ТУЛЬСКАЯ ОБЛАСТЬ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК МИУДОЛ № 1"] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Чувашская Республика"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Архангельская область и НАО"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Брянская область "] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Томская область"] },
+                    { name: "Работа с конкурсной массой", ck: ["ЦК Тверская область"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Москва"] },
+                ]
+            },
+            {
+                name: "ЯРОСЛАВСКАЯ ОБЛАСТЬ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК МИУДОЛ № 1"] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Чувашская Республика"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Архангельская область и НАО"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Республика Крым"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Томская область"] },
+                    { name: "Работа с конкурсной массой", ck: ["ЦК Тверская область"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Москва"] },
+                ]
+            },
+            {
+                name: "Г. МОСКВА",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК МИУДОЛ № 1"] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Чувашская Республика"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Архангельская область и НАО"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Республика Коми"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Кировская область"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Брянская область "] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Москва"] },
+                    { name: "Работа с конкурсной массой", ck: ["ЦК Пермский край"] },
+                ]
+            },
+
+            // ЮФО
+
+            {
+                name: "РЕСПУБЛИКА АДЫГЕЯ ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК Самарская область"] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Волгоградская область"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Оренбургская область"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Республика Крым"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Ставропольский край"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Республика Башкортостан"] },
+                    { name: "Работа с конкурсной массой", ck: ["Иркутская область"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Ленинградская область "] },
+
+                ]
+            },
+            {
+                name: "РЕСПУБЛИКА КАЛМЫКИЯ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК Самарская область"] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Волгоградская область"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Оренбургская область"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Республика Крым"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Ставропольский край"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Республика Башкортостан"] },
+                    { name: "Работа с конкурсной массой", ck: ["Иркутская область"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Ленинградская область "] },
+
+                ]
+            },
+            {
+                name: "КРАСНОДАРСКИЙ КРАЙ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК Самарская область"] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Волгоградская область"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Оренбургская область"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Республика Крым"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Ставропольский край"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Республика Башкортостан"] },
+                    { name: "Работа с конкурсной массой", ck: ["В части выявления и пресечения нарушений в деятельности АУ "] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Ленинградская область "] },
+
+                ]
+            },
+            {
+                name: "АСТРАХАНСКАЯ ОБЛАСТЬ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК Самарская область"] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Волгоградская область"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Оренбургская область"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Республика Крым"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Ставропольский край"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Республика Башкортостан"] },
+                    { name: "Работа с конкурсной массой", ck: ["Иркутская область"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Ленинградская область "] },
+
+                ]
+            },
+            {
+                name: "ВОЛГОГРАДСКОЙ ОБЛАСТИ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК Самарская область"] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Волгоградская область"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Оренбургская область"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Республика Крым"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Ставропольский край"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Республика Башкортостан"] },
+                    { name: "Работа с конкурсной массой", ck: ["В части выявления и пресечения нарушений в деятельности АУ "] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Ленинградская область "] },
+
+                ]
+            },
+            {
+                name: "РОСТОВСКАЯ ОБЛАСТЬ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК Самарская область"] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Волгоградская область"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Оренбургская область"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Республика Крым"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Ставропольский край"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Республика Башкортостан"] },
+                    { name: "Работа с конкурсной массой", ck: ["ЦК Иркутская область"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Ленинградская область "] },
+
+                ]
+            },
+            {
+                name: "РЕСПУБЛИКА КРЫМ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК Самарская область"] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Волгоградская область"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Оренбургская область"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Республика Крым"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Ставропольский край"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Республика Башкортостан"] },
+                    { name: "Работа с конкурсной массой", ck: ["ЦК Тверская область"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Ленинградская область "] },
+
+                ]
+            },
+            {
+                name: "Г. СЕВАСТОПОЛЬ",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК Самарская область"] },
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Волгоградская область"] },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Оренбургская область"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Республика Крым"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Ставропольский край"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Республика Башкортостан"] },
+                    { name: "Работа с конкурсной массой", ck: ["Тверская область"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Ленинградская область "] },
+
+                ]
+            },
+
+            // Остальные Запорожская
+            {
+                name: "Запорожская область",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК МИУДОЛ № 1"]},
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Волгоградская область"]
+                    },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Оренбургская область"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Пермский край"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Ставропольский край"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Саратовская область"] },
+                    { name: "Работа с конкурсной массой", ck: ["ЦК Пермский край"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Ленинградская область"] },
+                ]
+            },
+            {
+                name: "Херсонская область",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК МИУДОЛ № 1"]},
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Волгоградская область"]
+                    },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Оренбургская область"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Пермский край"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Ставропольский край"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Саратовская область"] },
+                    { name: "Работа с конкурсной массой", ck: ["ЦК Пермский край"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Ленинградская область"] },
+                ]
+            },
+            {
+                name: "Луганская и Донецкая Народные Республики",
+                functions: [
+                    { name: "Противодействие выводу активов", ck: ["ЦК МИУДОЛ № 1"]},
+                    { name: "Списание \n" +
+                            "Работа с задолженностью, в отношении которой пропущен срок взыскания", ck: ["ЦК Волгоградская область"]
+                    },
+                    { name: "Взыскание за счет имущества", ck: ["ЦК Оренбургская область"] },
+                    { name: "Ведение ОКНО и учет платежей\n" +
+                            "Зачеты, возвраты", ck: ["ЦК Пермский край"] },
+                    { name: "Центр оперативной помощи (рассмотрение обращений налогоплательщиков)", ck: ["ЦК Ставропольский край"] },
+                    { name: "Инициирование процедур банкротства", ck: ["ЦК Саратовская область"] },
+                    { name: "Работа с конкурсной массой", ck: ["ЦК Пермский край"] },
+                    { name: "Работа с арбитражными управляющими", ck: ["ЦК Ленинградская область"] },
+                ]
+            },
+
+
+
+
+
+            {
+                name: "ВСЕ ТНО",
+                functions: [
+                    { name: "Процессные меры взыскания", ck: ["ЦК Ставропольский край"] },
+                ]
+            },
+
+            {
+                name: "Пообъектно",
+                functions: [
+                    { name: "Контроль банков", ck: ["ЦК Иркутская область, ЦК Республика Татарстан"] },
+                ]
+            },
+
+            {
+                name: "В порядке случайного выбора с учетом эффективности центра компетенции",
+                functions: [
+                    { name: "Площадка реструктуризации долга", ck: ["ЦК Республика Саха (Якутия)</br>ЦК Мурманская область</br>ЦК Республика Карелия</br>ЦК Красноярский край</br>ЦК Республика Коми"] },
+                ]
+            },
+
+            {
+                name: "Пообъектно в порядке случайного выбора с учетом ряда критериев",
+                functions: [
+                    { name: "Взыскание производного долга", ck: ["ЦК Алтайский край</br>" +
+                        "ЦК Иркутская область</br>" +
+                        "ЦК Мурманская область</br>" +
+                        "ЦК Новосибирская область</br>" +
+                        "ЦК г. Москва</br>" +
+                        "ЦК Орловская область</br>" +
+                        "ЦК Пермский край</br>" +
+                        "ЦК Приморский край</br>" +
+
+                        "ЦК Республика Татарстан</br>" +
+                        "ЦК Самарская область </br>" +
+                        "ЦК Саратовская область</br>" +
+                        "ЦК Республика Мордовия</br>" +
+                        "ЦК Санкт Петербург</br>" +
+                        "ЦК Удмуртская Республика</br>" +
+
+                        "ЦК Ульяновская область </br>" +
+                        "ЦК Хабаровский край </br>" +
+                        "ЦК Челябинская область </br>" +
+                        "ЦК Свердловская область</br>" +
+                        "ЦК Московская область</br>" +
+                        "ЦК Волгоградская область</br>" +
+                        "ЦК ХМАО-Югра </br>"
+                        ] },
+
+                ]
+            },
+        ]
+    };
+</script>
+
+<div class="header">
+    <div class="header-content">
+        <div class="header-top">
+            <!-- Логотип: замените src на реальный (лучше data URI, чтобы файл оставался офлайн) -->
+            <div class="brandbar">
+                <div class="brand">
+                    <div class="brand-slot">
+                        <img class="brand-logo" id="logo-fns" alt="ФНС России" src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27220%27%20height%3D%2764%27%20viewBox%3D%270%200%20220%2064%27%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%271%27%20y%3D%271%27%20width%3D%27218%27%20height%3D%2762%27%20rx%3D%2714%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.10%29%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.25%29%27/%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%27110%27%20y%3D%2739%27%20text-anchor%3D%27middle%27%20font-family%3D%27Arial%2C%20sans-serif%27%20font-size%3D%2720%27%20font-weight%3D%27700%27%20fill%3D%27white%27%3E%D0%A4%D0%9D%D0%A1%3C/text%3E%0A%20%20%20%20%3C/svg%3E">
+                    </div>
+                </div>
+
+                <div class="brand-title">
+                    <h1>Справочник ЦК</h1>
+                </div>
+            </div>
+        </div>
+        <div class="tabs">
+            <button class="tab-button active" data-tab="region">От региона</button>
+            <button class="tab-button" data-tab="function">От функции</button>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <!-- Режим 1: От региона -->
+    <div id="tab-region" class="tab-content active">
+        <div class="search-box">
+            <label for="region-search">Поиск по регионам</label>
+            <input
+                    type="text"
+                    id="region-search"
+                    class="search-input"
+                    placeholder="Начните вводить название региона..."
+            >
+            <div class="button-group">
+                <button class="btn-reset" id="reset-region">Сбросить</button>
+            </div>
+        </div>
+        <div id="region-accordion" class="accordion"></div>
+        <div id="region-empty" class="empty-state" style="display: none;">
+            <div class="empty-state-icon">⌕</div>
+            <div class="empty-state-text">Ничего не найдено</div>
+        </div>
+    </div>
+
+    <!-- Режим 2: От функции -->
+    <div id="tab-function" class="tab-content">
+        <div class="search-box">
+            <label for="function-select">Выберите функцию</label>
+            <select id="function-select" class="select-input">
+                <option value="">-- Выберите функцию --</option>
+            </select>
+            <div class="button-group">
+                <button class="btn-reset" id="reset-function">Сбросить</button>
+            </div>
+        </div>
+        <div id="function-results"></div>
+        <div id="function-empty" class="empty-state">
+            <div class="empty-state-icon">i</div>
+            <div class="empty-state-text">Выберите функцию из списка выше</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ========================================
+    // ЛОГИКА ПРИЛОЖЕНИЯ
+    // ========================================
+
+    // Переключение табов
+    const tabButtons = document.querySelectorAll('.tab-button');
+    const tabContents = document.querySelectorAll('.tab-content');
+
+    tabButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            const tabName = button.dataset.tab;
+
+            tabButtons.forEach(btn => btn.classList.remove('active'));
+            tabContents.forEach(content => content.classList.remove('active'));
+
+            button.classList.add('active');
+            document.getElementById(`tab-${tabName}`).classList.add('active');
+        });
+    });
+
+    // ========================================
+    // РЕЖИМ 1: От региона
+    // ========================================
+
+    function pluralRu(n, one, few, many) {
+        const nAbs = Math.abs(n) % 100;
+        const n1 = nAbs % 10;
+        if (nAbs > 10 && nAbs < 20) return many;
+        if (n1 > 1 && n1 < 5) return few;
+        if (n1 === 1) return one;
+        return many;
+    }
+
+
+    function renderRegionAccordion(filteredRegions = DATA.regions) {
+        const accordion = document.getElementById('region-accordion');
+        const emptyState = document.getElementById('region-empty');
+
+        accordion.innerHTML = '';
+
+        if (filteredRegions.length === 0) {
+            accordion.style.display = 'none';
+            emptyState.style.display = 'block';
+            return;
+        }
+
+        accordion.style.display = 'block';
+        emptyState.style.display = 'none';
+
+        filteredRegions.forEach((region, index) => {
+            const item = document.createElement('div');
+            item.className = 'accordion-item';
+
+            const chevron = '<svg width="18" height="18" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5.5 7.5L10 12l4.5-4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+            item.innerHTML = `
+                    <div class="accordion-header">
+                        <div class="accordion-header-left">
+                            <span>${region.name}</span>
+                            <span class="accordion-badge">${region.functions.length} ${pluralRu(region.functions.length, "функция", "функции", "функций")}</span>
+                        </div>
+                        <span class="accordion-icon">${chevron}</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <div class="func-grid-header">
+                                <div>Функция</div>
+                                <div>Обслуживающий ЦК</div>
+                            </div>
+                            <ul class="function-list">
+                                ${region.functions.map(func => `
+                                    <li class="function-item">
+                                        <div class="function-row">
+                                            <div class="function-col">
+                                                <div class="function-name">${func.name}</div>
+                                            </div>
+                                            <div class="ck-col">
+                                                <div class="ck-chips">
+                                                    ${func.ck.map(ck => `<span class="ck-chip">${ck}</span>`).join('')}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                `;
+
+            const header = item.querySelector('.accordion-header');
+            header.addEventListener('click', () => {
+                item.classList.toggle('open');
+            });
+
+            accordion.appendChild(item);
+        });
+    }
+
+    // Поиск по регионам
+    const regionSearch = document.getElementById('region-search');
+    regionSearch.addEventListener('input', (e) => {
+        const query = e.target.value.toLowerCase().trim();
+
+        if (query === '') {
+            renderRegionAccordion();
+            return;
+        }
+
+        const filtered = DATA.regions.filter(region =>
+            region.name.toLowerCase().includes(query)
+        );
+
+        renderRegionAccordion(filtered);
+    });
+
+    // Кнопка сброса для режима "От региона"
+    document.getElementById('reset-region').addEventListener('click', () => {
+        regionSearch.value = '';
+        renderRegionAccordion();
+    });
+
+        // ========================================
+    // РЕЖИМ 2: От функции
+    // ========================================
+
+    // Индекс: функция -> (ЦК -> регионы)
+    function buildFunctionIndex() {
+        const map = new Map();
+
+        (DATA.regions || []).forEach(region => {
+            const regionName = region.name;
+
+            (region.functions || []).forEach(func => {
+                const fname = func.name;
+                if (!fname) return;
+
+                if (!map.has(fname)) map.set(fname, new Map());
+                const ckMap = map.get(fname);
+
+                (func.ck || []).forEach(ckName => {
+                    if (!ckName) return;
+                    if (!ckMap.has(ckName)) ckMap.set(ckName, new Set());
+                    ckMap.get(ckName).add(regionName);
+                });
+            });
+        });
+
+        return map;
+    }
+
+    // Заполнить dropdown функций
+    function populateFunctionSelect() {
+        const select = document.getElementById('function-select');
+        const functionIndex = buildFunctionIndex();
+
+        // Сбросить, чтобы не плодить дубли при повторной инициализации
+        select.innerHTML = '<option value="">-- Выберите функцию --</option>';
+
+        const functionNames = Array.from(functionIndex.keys())
+            .sort((a, b) => a.localeCompare(b, 'ru'));
+
+        functionNames.forEach(name => {
+            const option = document.createElement('option');
+            option.value = name;
+            option.textContent = name;
+            select.appendChild(option);
+        });
+    }
+
+    function getCkEntriesForFunction(functionName) {
+        const functionIndex = buildFunctionIndex();
+        const ckMap = functionIndex.get(functionName);
+
+        if (!ckMap) return [];
+
+        return Array.from(ckMap.entries())
+            .map(([ckName, regionSet]) => ({
+                ckName,
+                regions: Array.from(regionSet).sort((a, b) => a.localeCompare(b, 'ru'))
+            }))
+            .sort((a, b) => a.ckName.localeCompare(b.ckName, 'ru'));
+    }
+
+    // Отобразить результаты по выбранной функции:
+    // Функция → (список ЦК) → (в каждом ЦК раскрываем регионы)
+    function renderFunctionResults(functionName) {
+        const resultsDiv = document.getElementById('function-results');
+        const emptyState = document.getElementById('function-empty');
+
+        if (!functionName) {
+            resultsDiv.innerHTML = '';
+            emptyState.style.display = 'block';
+            return;
+        }
+
+        emptyState.style.display = 'none';
+
+        const entries = getCkEntriesForFunction(functionName);
+
+        if (!entries.length) {
+            resultsDiv.innerHTML = '<div class="empty-state"><div class="empty-state-text">По этой функции данных нет</div></div>';
+            return;
+        }
+
+        const chevron = '<svg width="18" height="18" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5.5 7.5L10 12l4.5-4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+        resultsDiv.innerHTML = `
+            <div class="result-card">
+                <div class="result-title">
+                    <span>Обслуживающие ЦК</span>
+                    <span class="result-subtitle">${functionName}</span>
+                </div>
+
+                <input
+                    type="text"
+                    id="function-region-search"
+                    class="search-input"
+                    placeholder="Поиск по регионам..."
+                    style="margin-bottom: 12px;"
+                >
+
+                <div id="ck-accordion" class="accordion"></div>
+
+                <div id="function-no-match" class="empty-state" style="display:none; padding: 28px 16px;">
+                    <div class="empty-state-icon">⌕</div>
+                    <div class="empty-state-text">Ничего не найдено</div>
+                </div>
+            </div>
+        `;
+
+        const accordion = document.getElementById('ck-accordion');
+        accordion.innerHTML = '';
+
+        entries.forEach(entry => {
+            const item = document.createElement('div');
+            item.className = 'accordion-item ck-acc-item';
+
+            const count = entry.regions.length;
+            const badge = `${count} ${pluralRu(count, "регион", "региона", "регионов")}`;
+
+            item.innerHTML = `
+                <div class="accordion-header">
+                    <div class="accordion-header-left">
+                        <span>${entry.ckName}</span>
+                        <span class="accordion-badge">${badge}</span>
+                    </div>
+                    <span class="accordion-icon">${chevron}</span>
+                </div>
+
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <div class="region-list">
+                            ${entry.regions.map(r => `<div class="region-item">${r}</div>`).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            item.querySelector('.accordion-header').addEventListener('click', () => {
+                item.classList.toggle('open');
+            });
+
+            accordion.appendChild(item);
+        });
+
+        // Поиск по регионам внутри результата: фильтрует регионы в каждом ЦК
+        const regionSearchInput = document.getElementById('function-region-search');
+        const noMatch = document.getElementById('function-no-match');
+        const ckItems = Array.from(accordion.querySelectorAll('.ck-acc-item'));
+
+        function applyFilter() {
+            const q = regionSearchInput.value.toLowerCase().trim();
+            let anyVisible = false;
+
+            ckItems.forEach(ckItem => {
+                const regionNodes = Array.from(ckItem.querySelectorAll('.region-item'));
+                let visibleCount = 0;
+
+                regionNodes.forEach(node => {
+                    const show = !q || node.textContent.toLowerCase().includes(q);
+                    node.style.display = show ? 'block' : 'none';
+                    if (show) visibleCount++;
+                });
+
+                const showCk = visibleCount > 0;
+                ckItem.style.display = showCk ? 'block' : 'none';
+                if (showCk) anyVisible = true;
+            });
+
+            noMatch.style.display = anyVisible ? 'none' : 'block';
+        }
+
+        regionSearchInput.addEventListener('input', applyFilter);
+        applyFilter();
+    }
+
+    // Обработчик выбора функции
+    const functionSelect = document.getElementById('function-select');
+    functionSelect.addEventListener('change', (e) => {
+        renderFunctionResults(e.target.value);
+    });
+
+    // Кнопка сброса для режима "От функции"
+    document.getElementById('reset-function').addEventListener('click', () => {
+        functionSelect.value = '';
+        renderFunctionResults('');
+    });
+
+    // ========================================
+    // ИНИЦИАЛИЗАЦИЯ
+    // ========================================
+
+    renderRegionAccordion();
+    populateFunctionSelect();
+</script>
+</body>
+</html>
